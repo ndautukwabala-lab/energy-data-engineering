@@ -27,16 +27,13 @@ def transform_data():
     df.columns = [c.lower().replace(" ", "_") for c in df.columns]
 
     # 5. Convert numeric columns safely
-    numeric_cols = ["cost", "generation", "consumption_for_eg", "stocks"]
+    numeric_cols = ["cost", "generation", "consumption_for_eg", "consumption-for-eg", "stocks"]
     for col in numeric_cols:
         if col in df.columns:
             df[col] = pd.to_numeric(df[col], errors="coerce")  # convert safely
 
-    # 6. Create derived feature safely
-    if "cost" in df.columns and "generation" in df.columns:
-        df["cost_per_mwh"] = df["cost"] / df["generation"].replace({0: pd.NA})
-    else:
-        print("⚠️ cost_per_mwh NOT created (required columns missing)")
+    # Preserve the source measures and units. EIA cost divided by generation
+    # is not an established cost-per-MWh series.
 
     # 7. Save output CSV
     out_path = "data/sample_clean.csv"

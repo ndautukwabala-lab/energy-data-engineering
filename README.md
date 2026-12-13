@@ -1,39 +1,25 @@
-# Energy Data Engineering Projects
+# Energy Data Engineering
 
-This repository contains two projects demonstrating data engineering and analytics skills relevant to the energy trading and operations sector.
+A Python-to-SQLite prototype for exploring monthly U.S. electric power operational data from the [U.S. Energy Information Administration](https://www.eia.gov/opendata/). The ETL prototype and forecasting notebook are separate stages; the repository is not a production pipeline.
 
----
+## Run the ETL locally
 
-## Project 1: Energy Market Data ETL Pipeline
+1. Install the Python requirements with `python -m pip install -r requirements.txt`.
+2. Set `EIA_API_KEY` in your shell through your usual secret-management process; do not add it to the code or commit it.
+3. From the repository root, run:
 
-An automated ETL pipeline that extracts monthly U.S. electric power operational data from the [EIA API](https://www.eia.gov/opendata/), transforms and validates it, and loads it into a SQL database for analysis and dashboards.
+   ```bash
+   cd energy-etl-pipeline
+   python extract.py
+   python transform.py
+   python validate.py
+   python load.py
+   ```
 
-**Stack:** Python, SQL, Azure/Microsoft Fabric, Power BI
+The extractor requests **one page of up to 5,000 rows**. The transform preserves the source measures, the validation script reports missing values and duplicates, and the loader reads the cleaned CSV into SQLite and reconciles its row count. The validation report is diagnostic, not a pass/fail data contract. Cloud deployment and dashboards are not included.
 
-**Features:**
-- Extracts >5,000 records from EIA API
-- Cleans and reshapes JSON → DataFrame → SQL
-- Derived metrics: cost per MWh, emission intensity, efficiency
-- Validation checks: missing values, schema consistency
-- Dashboard: trends in generation, costs, and emissions
+## Forecasting: prototype only
 
----
+The existing notebook is a Prophet sketch, not a validated ARIMA/Prophet comparison. The API response can include several geography, sector and fuel series for the same month. Filter to one clearly defined series and confirm its units before fitting. The next useful milestone is to compare forecasts against a seasonal-naïve baseline with rolling-origin backtests and report the corresponding errors. Do not interpret the API's `cost` field as a retail or wholesale electricity price without validating the underlying series definition.
 
-## Project 2: Energy Price Forecasting
-
-A forecasting model that predicts electricity costs and consumption trends using ARIMA and Prophet models, based on the cleaned dataset from Project 1.
-
-**Stack:** Python, Jupyter, Prophet, ARIMA
-
-**Features:**
-- Time-series preprocessing
-- Forecasting with ARIMA & Prophet
-- Accuracy comparison (RMSE, MAPE)
-- Forecast plots saved to /visuals
-
----
-
-## Author
-Kwabala Ndautu  
-📧 ndautukwabala@gmail.com | 📍 Lusaka, Zambia  
-🔗 [LinkedIn](https://www.linkedin.com/in/kwabalandautu)
+Maintained by Kwabala Ndautu.
