@@ -1,5 +1,7 @@
 # Energy Data Engineering
 
+**[Open the interactive dashboard](https://ndautukwabala-lab.github.io/africa-infrastructure-intelligence/projects/energy-data-engineering/)** · A live browser demo.
+
 A Python-to-SQLite prototype for exploring monthly U.S. electric power operational data from the [U.S. Energy Information Administration](https://www.eia.gov/opendata/). The ETL prototype and forecasting notebook are separate stages; the repository is not a production pipeline.
 
 ## Run the ETL locally
